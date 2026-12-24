@@ -1,0 +1,46 @@
+[
+  {
+    "name": "RBF SVM (Calibrated/Scaled)",
+    "acc": 41.47,
+    "f1": 38.73,
+    "parameters": "Dual"
+  },
+  {
+    "name": "Linear SVM",
+    "acc": 38.05,
+    "f1": 34.12,
+    "parameters": "Linear"
+  },
+  {
+    "name": "Random Forest",
+    "acc": 36.70,
+    "f1": 33.54,
+    "parameters": "100 trees"
+  },
+  {
+    "name": "1D Residual CNN (Best Deep)",
+    "acc": 34.17,
+    "f1": 31.50,
+    "parameters": "86.2K"
+  },
+  {
+    "name": "Residual CNN + BiLSTM",
+    "acc": 32.27,
+    "f1": 31.05,
+    "parameters": "312.4K"
+  },
+  {
+    "name": "HybridBCINet (Weighted CE)",
+    "acc": 29.93,
+    "f1": 29.00,
+    "parameters": "731.3K"
+  },
+  {
+    "name": "HybridBCINet (Official Clean Baseline)",
+    "acc": 24.89,
+    "precision": 24.32,
+    "recall": 24.94,
+    "f1": 17.54,
+    "parameters": "731.3K"
+  }
+]

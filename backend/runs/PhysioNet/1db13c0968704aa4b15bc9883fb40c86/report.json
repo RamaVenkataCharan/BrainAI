@@ -1,0 +1,294 @@
+{
+  "schema": "native-2s-haar-v1",
+  "dataset": "PhysioNet",
+  "fs": 160,
+  "channels": [
+    "Fp1",
+    "Fp2",
+    "F7",
+    "F3",
+    "Fz",
+    "F4",
+    "F8",
+    "T7",
+    "C3",
+    "Cz",
+    "C4",
+    "T8",
+    "P7",
+    "P3",
+    "Pz",
+    "P4",
+    "P8",
+    "O1",
+    "O2"
+  ],
+  "features": [
+    "Delta",
+    "Theta",
+    "Alpha",
+    "Beta",
+    "Gamma",
+    "Activity",
+    "Mobility",
+    "Complexity",
+    "Spectral entropy",
+    "Skew",
+    "Kurtosis",
+    "Line length",
+    "Haar A4 mean",
+    "Haar A4 std",
+    "Haar A4 energy",
+    "Haar D4 mean",
+    "Haar D4 std",
+    "Haar D4 energy",
+    "Haar D3 mean",
+    "Haar D3 std",
+    "Haar D3 energy",
+    "Haar D2 mean",
+    "Haar D2 std",
+    "Haar D2 energy",
+    "Haar D1 mean",
+    "Haar D1 std",
+    "Haar D1 energy"
+  ],
+  "labels": [
+    "Eyes-open rest",
+    "Fist imagery",
+    "Fists / feet imagery",
+    "Eyes-closed rest",
+    "Fist movement"
+  ],
+  "window_seconds": 2,
+  "config": {
+    "cnn_filters": 64,
+    "lstm_units": 32,
+    "num_heads": 4,
+    "dropout_p": 0.2
+  },
+  "seed": 42,
+  "epochs": 8,
+  "accuracy": 28.3064,
+  "precision": 32.9481,
+  "recall": 33.2457,
+  "f1_score": 27.1035,
+  "run_id": "1db13c0968704aa4b15bc9883fb40c86",
+  "subjects": [
+    1,
+    2,
+    3
+  ],
+  "windows": 735,
+  "fold_accuracy_std": 1.4809,
+  "records": [
+    "S001R01",
+    "S001R02",
+    "S001R03",
+    "S001R04",
+    "S001R06",
+    "S002R01",
+    "S002R02",
+    "S002R03",
+    "S002R04",
+    "S002R06",
+    "S003R01",
+    "S003R02",
+    "S003R03",
+    "S003R04",
+    "S003R06"
+  ],
+  "folds": [
+    {
+      "held_out": 1,
+      "train_subjects": [
+        2,
+        3
+      ],
+      "n_test": 246,
+      "accuracy": 26.422764227642276,
+      "precision": 28.195689000525732,
+      "recall": 30.946236559139784,
+      "f1_score": 24.097277092252206,
+      "confusion_matrix": [
+        [
+          7,
+          0,
+          9,
+          4,
+          10
+        ],
+        [
+          14,
+          2,
+          12,
+          17,
+          17
+        ],
+        [
+          13,
+          1,
+          11,
+          22,
+          15
+        ],
+        [
+          2,
+          2,
+          1,
+          22,
+          3
+        ],
+        [
+          17,
+          0,
+          11,
+          11,
+          23
+        ]
+      ]
+    },
+    {
+      "held_out": 2,
+      "train_subjects": [
+        1,
+        3
+      ],
+      "n_test": 243,
+      "accuracy": 30.04115226337449,
+      "precision": 38.14328614328614,
+      "recall": 29.693989071038253,
+      "f1_score": 26.978972620273744,
+      "confusion_matrix": [
+        [
+          1,
+          15,
+          6,
+          1,
+          7
+        ],
+        [
+          0,
+          39,
+          4,
+          6,
+          12
+        ],
+        [
+          0,
+          36,
+          7,
+          2,
+          16
+        ],
+        [
+          0,
+          14,
+          0,
+          16,
+          0
+        ],
+        [
+          1,
+          44,
+          3,
+          3,
+          10
+        ]
+      ]
+    },
+    {
+      "held_out": 3,
+      "train_subjects": [
+        1,
+        2
+      ],
+      "n_test": 246,
+      "accuracy": 28.455284552845526,
+      "precision": 32.50544662309368,
+      "recall": 39.09677419354839,
+      "f1_score": 30.234125473139784,
+      "confusion_matrix": [
+        [
+          22,
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          37,
+          15,
+          10,
+          0,
+          0
+        ],
+        [
+          53,
+          0,
+          7,
+          2,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          26,
+          0
+        ],
+        [
+          38,
+          8,
+          9,
+          7,
+          0
+        ]
+      ]
+    }
+  ],
+  "pooled": {
+    "accuracy": 28.29931972789116,
+    "precision": 29.48290456581476,
+    "recall": 33.21321321321321,
+    "f1_score": 29.2969555490711,
+    "confusion_matrix": [
+      [
+        30,
+        22,
+        15,
+        6,
+        17
+      ],
+      [
+        51,
+        56,
+        26,
+        23,
+        29
+      ],
+      [
+        66,
+        37,
+        25,
+        26,
+        31
+      ],
+      [
+        5,
+        16,
+        2,
+        64,
+        3
+      ],
+      [
+        56,
+        52,
+        23,
+        21,
+        33
+      ]
+    ]
+  },
+  "training_time_sec": 35.41,
+  "protocol": "Leave one subject out; mean over subjects; scaler and class weights fitted within fold"
+}
