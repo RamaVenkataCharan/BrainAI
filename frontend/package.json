@@ -1,0 +1,10 @@
+{
+  "name": "neural-link-atlas",
+  "version": "6.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node dev.mjs",
+    "build": "node test.cjs && node build.mjs",
+    "test": "node test.cjs"
+  }
+}

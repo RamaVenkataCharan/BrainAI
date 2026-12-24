@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#141414">
+<title>Neural Link · EEG workspace</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg viewBox="0 0 46 30" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 18 H7 Q8 18 10 10 T14 14 Q18 40 21 18 T27 9 Q31 27 34 16 T39 14 H44"/></svg>Neural Link</div>
+  <nav aria-label="Main"><button data-page="workspace" class="active">Workspace</button><button data-page="evaluation">Evaluation</button><button data-page="history">History</button></nav>
+  <div class="utilities"><button id="status" title="Recording settings"><i></i><span id="connection">Local</span></button><b></b><button id="export" data-icon="export" title="Export prediction history as CSV"><span>Export</span></button><b></b><button data-icon="settings" title="Workspace settings" id="settings"></button><button id="profile" title="About Neural Link">RC</button></div>
+</header>
+<main id="workspace">
+  <div class="views">
+    <section id="atlas">
+      <div id="stage" role="group" aria-label="3D anatomical reference. Drag to orbit, scroll to zoom, select electrodes or use the channel menu.">
+        <div class="shadow"></div><canvas id="surface"></canvas><canvas tabindex="0" id="overlay" aria-label="Interactive brain. Use arrows to rotate, plus and minus to zoom, Home to reset."></canvas>
+      </div>
+      <div class="atlasTop"><div><h1>Electrode atlas</h1><div class="sub">19 channels <em>/</em> 10–20 montage</div></div>
+        <div class="tools">
+          <button id="spin" data-icon="orbit" aria-pressed="false" title="Auto orbit"></button>
+          <button id="reset" data-icon="reset" title="Reset view (R)"></button>
+          <button id="layers" data-icon="layers" title="Atlas layers"></button>
+          <button id="expand" data-icon="expand" title="Expand or restore atlas (F)"></button>
+        </div>
+      </div>
+      <div id="layerMenu" class="pop" hidden>
+        <h3>Atlas layers</h3>
+        <label>Sensor cap<input id="cap" type="checkbox" checked></label>
+        <label>Electrode labels<input id="labels" type="checkbox" checked></label>
+        <label>Separate contacts<input id="lift" type="checkbox"></label>
+        <label>Signal pulse<input id="pulse" type="checkbox" checked></label>
+        <label>Sensor activity<input id="heat" type="checkbox"></label>
+        <label>Surface mesh<input id="wire" type="checkbox"></label>
+        <label>Hemisphere cutaway<input type="range" id="slice" min="-70" max="100" value="100" aria-label="Hemisphere cutaway"></label>
+      </div>
+      <div class="atlasFoot">
+        <div><canvas id="axes" width="162" height="152" aria-hidden="true"></canvas><select id="view" aria-label="Camera preset"><option value="left">Left view</option><option value="right">Right view</option><option value="top">Top view</option><option value="front">Front view</option><option value="back">Rear view</option><option value="free" disabled>Free view</option></select></div>
+        <div class="scale"><span id="ruler">50 mm</span><b></b><select id="zoom" aria-label="Atlas zoom"><option>75%</option><option>100%</option><option>125%</option><option selected>150%</option><option>175%</option><option>200%</option><option>225%</option><option>250%</option></select></div>
+      </div>
+    </section>
+    <section id="monitor">
+      <div class="monitorTop"><div><h2>Signal monitor</h2>
+        <div id="source" class="sub numeric"><select id="record" aria-label="Recording"></select><em>/</em><button id="dataset">PhysioNet</button><em>/</em><span id="rate">160 Hz</span></div></div>
+        <div class="tools"><button id="raw">Raw</button><button class="active" id="filtered">Filtered</button><button id="tune" title="Signal and recording settings" data-icon="tune"></button></div>
+      </div>
+      <div class="scope"><canvas id="signals" aria-label="Stacked EEG channels, two seconds per window. Select a row to locate it in the atlas."></canvas><output id="readout" hidden></output></div>
+      <div class="analysis">
+        <div id="inference">
+          <div class="eyebrow" id="taskHeading">Predicted task</div>
+          <h2 id="task">Loading…</h2>
+          <div id="confidence" class="sub"></div>
+          <button id="powerInfo" class="bandTitle" title="Band power, quality and signal ratios">Band power <small id="bandChannel"></small><span aria-hidden="true">&#8599;</span></button>
+          <div class="spectrum"><canvas id="bands" aria-label="Spectrum by frequency band for the selected electrode"></canvas></div>
+        </div>
+        <div id="explain">
+          <h3>Integrated Gradients<button data-icon="info" id="aboutIG" title="How this prediction was explained"></button></h3>
+          <div id="attributions"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section class="dock">
+    <div class="transport">
+      <div class="controls"><button id="prev" data-icon="prev" title="Back two seconds"></button><button id="play" data-icon="pause" title="Pause (Space)"></button><button id="next" data-icon="next" title="Forward two seconds"></button><b></b><output id="clock" class="numeric">00:00.00 / 00:00.00</output></div>
+      <h3>Recording timeline</h3>
+      <div class="controls"><select id="speed" aria-label="Playback speed"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option><option value="4">4×</option></select><b></b><button data-icon="minus" id="minus" title="Zoom out timeline"></button><button id="plus" data-icon="plus" title="Zoom into timeline"></button></div>
+    </div>
+    <div class="rail"><canvas id="timeline" role="slider" tabindex="0" aria-label="Seek recording" aria-valuemin="0" aria-valuenow="0"></canvas></div>
+  </section>
+</main>
+<main id="evaluation" class="page" hidden><div class="pageTitle"><div><h1>Evaluation</h1><p id="protocol"></p></div><button class="action" id="report" data-icon="export">Save report</button></div><div id="metrics"></div><div id="folds"></div><div id="matrix"></div></main>
+<main id="history" class="page" hidden><div class="pageTitle"><div><h1>Prediction history</h1><p id="historyCount"></p></div><button class="action" data-icon="export" id="csv">Export CSV</button></div><div id="rows"></div></main>
+<footer><span id="mode">Recorded EEG</span><i></i>Research use only<span id="reference"></span><button id="credits">Anatomical reference</button></footer>
+<dialog id="dialog"><div class="pageTitle"><h2 id="dialogTitle"></h2><button id="close" title="Close" data-icon="close"></button></div><div id="contents"></div></dialog>
+<output id="message" role="status" hidden></output>
+<!-- replay-data -->
+<script src="vendor/three.min.js"></script>
+<script src="surface.js"></script>
+<script src="core.js"></script>
+<script src="atlas.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
